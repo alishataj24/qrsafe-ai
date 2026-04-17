@@ -1,0 +1,31 @@
+.venv/
+.python-version
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Persistence
+scan_history.json
+
+# Generated outputs
+artifacts/qr_images/
+artifacts/reports/tampered_qr/
+artifacts/cache/
+
+# Models: WE MUST INCLUDE THE BEST MODEL FOR DEPLOYMENT
+# models/*.joblib  <-- Modified to allow specific files
+
+# Keep reports & meta by default (comment out if you want to track them)
+# artifacts/reports/*.csv
+# artifacts/reports/*.json
+# artifacts/reports/*.png
+
+venv/
+__pycache__/
+*.pyc
+artifacts/qr_images/
+data/processed/

@@ -1,0 +1,20 @@
+{
+  "rows": 3141,
+  "unique_urls": 3141,
+  "unique_root_domains": 918,
+  "label_counts": {
+    "benign": 1641,
+    "malicious": 1500
+  },
+  "source_counts": {
+    "cached_real": 2641,
+    "hard_negative": 500
+  },
+  "hard_negative_count": 500,
+  "hard_negative_ratio": 0.1592,
+  "duplicate_urls": 0,
+  "invalid_scheme_rows": 0,
+  "observed_at_parse_fail_rows": 0,
+  "issues": [],
+  "passed": 1
+}

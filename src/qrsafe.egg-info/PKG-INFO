@@ -1,0 +1,65 @@
+Metadata-Version: 2.4
+Name: qrsafe
+Version: 0.1.0
+Summary: QR Safe: malicious QR detection with ML-based risk scoring
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+
+# QR Safe
+
+QR Safe is a research prototype for detecting malicious QR code destinations.
+
+## Core Scanner Flow
+1. Scan QR image.
+2. Decode URL.
+3. Classify risk (`benign`, `suspicious`, `malicious`) before opening.
+4. Show warning + top contributing features.
+5. User explicitly decides whether to open URL.
+
+## Run Scanner (CLI)
+Create a Python venv and install dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e .
+```
+
+Then run the CLI scanner:
+
+```bash
+python scripts/scan_qr.py --qr path/to/qr.png
+```
+
+## Run Dashboard Scanner
+```bash
+python -m streamlit run scripts/dashboard.py
+```
+Open `http://localhost:8501`.
+
+## Run Full Pipeline
+```bash
+python scripts/run_all.py
+```
+
+## Dataset Quality Check
+```bash
+python scripts/validate_dataset.py
+```
+
+## Main Outputs
+- `data/raw/url_dataset.csv`
+- `data/processed/phase1_qr_dataset.csv`
+- `data/processed/phase2_features.csv`
+- `artifacts/reports/phase3_metrics.csv`
+- `artifacts/reports/phase3_ablation.csv`
+- `artifacts/reports/phase3_leakage_report.csv`
+- `artifacts/reports/dataset_quality_report.json`
+- `artifacts/reports/phase4_scan_results.csv`
+- `artifacts/reports/phase5_authenticity_results.csv`
+
+## Notes (macOS/Linux)
+- `pyzbar` requires the **zbar** shared library:
+  - macOS (Homebrew): `brew install zbar`
+  - Debian/Ubuntu: `sudo apt-get install libzbar0`

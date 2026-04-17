@@ -1,0 +1,8 @@
+streamlit
+pandas
+opencv-python-headless
+scikit-learn
+joblib
+tldextract
+qrcode[pil]
+requests
