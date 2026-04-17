@@ -202,16 +202,6 @@ Run in this order:
 
    Open **http://localhost:8501**.
 
-## 10. Viva-voce defense (technical decisions)
-
-| # | Question | Answer |
-|---|----------|--------|
-| 1 | Why classify **before** opening the URL? | Security-first UX: reduces click risk; the user keeps final control. |
-| 2 | Why not trust high accuracy alone? | Near-100% scores often signal leakage or trivial data. Leakage checks, time split, and hard negatives aim for realistic evaluation. |
-| 3 | Why **root-domain** (grouped) split? | Stops train/test overlap on the same domain family, so generalization claims are stronger. |
-| 4 | Why an **ablation** study? | Shows which feature groups matter and supports validity of the feature design. |
-| 5 | Why an **authenticity** module? | URL risk and tamper/authenticity address different threats; together they make a stronger story. |
-| 6 | Main **limitation**? | False positives still happen; threshold calibration and more real-world hard negatives are natural next steps. |
 
 ## 11. Limitations and next steps
 
