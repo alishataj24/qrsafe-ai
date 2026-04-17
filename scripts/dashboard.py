@@ -1,4 +1,4 @@
-"""Professional dashboard with Live Community Feed and Sharing controls."""
+"""QR Safe: Security dashboard for analyzing QR destination safety."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ BEST_MODEL_FILE = PROJECT_ROOT / "models" / "best_model.joblib"
 HISTORY_FILE = PROJECT_ROOT / "scan_history.json"
 
 def get_local_ip():
-    """Bulletproof IP detection for demo stability."""
+    """Detect current local IP address for sharing."""
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.connect(("8.8.8.8", 80))
@@ -177,7 +177,7 @@ with st.sidebar:
 # --- MAIN PAGE (Hero & Scanner) ---
 st.markdown(
     '<div class="hero"><h1>QR Safe</h1>'
-    "<p>AI-Powered QR Security Pipeline — Live Community Demo</p></div>",
+    "<p>Machine Learning Based QR Security Pipeline — Community Demo</p></div>",
     unsafe_allow_html=True,
 )
 
@@ -225,7 +225,7 @@ if uploaded and BEST_MODEL_FILE.exists():
                 st.markdown(f"<div style='{_STYLE_INFO}'><h2>ℹ️ INFORMATIONAL</h2><p>Phone number or contact info detected.</p></div>", unsafe_allow_html=True)
                 status_icon = "ℹ️"
             else:
-                st.markdown(f"<div style='{_STYLE_BENIGN}'><h2>✅ SAFE TO OPEN</h2><p>This URL appears legitimate and low-risk based on AI analysis.</p></div>", unsafe_allow_html=True)
+                st.markdown(f"<div style='{_STYLE_BENIGN}'><h2>✅ SAFE TO OPEN</h2><p>This URL appears legitimate and low-risk based on model analysis.</p></div>", unsafe_allow_html=True)
 
             if result.trust_adjusted:
                 st.markdown(
